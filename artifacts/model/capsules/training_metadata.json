@@ -1,0 +1,82 @@
+{
+  "model_version": "efficientad-s-capsules-202611212139",
+  "category": "capsules",
+  "dataset": {
+    "name": "VisA",
+    "license": "CC BY 4.0",
+    "counts": {
+      "train": {
+        "normal": 461
+      },
+      "val": {
+        "normal": 81
+      },
+      "test": {
+        "anomaly": 100,
+        "normal": 60
+      }
+    },
+    "validation_split": {
+      "method": "seeded random holdout of official train (normal) images",
+      "fraction": 0.15,
+      "seed": 42
+    },
+    "train_images": 461,
+    "val_images": 81
+  },
+  "training": {
+    "device": "cuda",
+    "epochs_completed": 10,
+    "global_steps": 4610,
+    "seconds": 8128.8,
+    "final_metrics": {
+      "train_st": 1.4031001329421997,
+      "train_st_step": 1.2537715435028076,
+      "train_ae": 0.9040728807449341,
+      "train_ae_step": 0.5791146159172058,
+      "train_stae": 0.02771594002842903,
+      "train_stae_step": 0.012056044302880764,
+      "train_loss": 2.3348889350891113,
+      "train_loss_step": 1.8449422121047974,
+      "train_st_epoch": 1.4031001329421997,
+      "train_ae_epoch": 0.9040728807449341,
+      "train_stae_epoch": 0.02771594002842903,
+      "train_loss_epoch": 2.3348889350891113
+    },
+    "imagenet_penalty_dataset": "Imagenette (fast.ai, Apache-2.0)"
+  },
+  "hyperparameters": {
+    "category": "capsules",
+    "model_size": "small",
+    "image_size": 256,
+    "epochs": 10,
+    "max_steps": -1,
+    "batch_size": 1,
+    "eval_batch_size": 8,
+    "lr": 0.0001,
+    "weight_decay": 1e-05,
+    "device": "cuda",
+    "threads": 0,
+    "num_workers": 0,
+    "seed": 42,
+    "imagenet_dir": "C:\\Vision_inspect\\datasets\\imagenette",
+    "version_tag": null,
+    "limit_train": null,
+    "cudnn_benchmark": true,
+    "keep_awake": true
+  },
+  "map_quantiles": {
+    "qa_st": 0.14009211957454681,
+    "qa_ae": 0.04206639155745506,
+    "qb_st": 0.18661583960056305,
+    "qb_ae": 0.161616712808609
+  },
+  "environment": {
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu126",
+    "anomalib": "2.7.1",
+    "cuda_available": true
+  },
+  "created_at": "2026-11-21T21:39:34.184685+00:00"
+}

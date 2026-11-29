@@ -1,0 +1,32 @@
+{
+  "model_name": "EfficientAD-S",
+  "model_version": "efficientad-s-capsules-202611212139",
+  "category": "capsules",
+  "framework": "anomalib",
+  "architecture": {
+    "name": "EfficientAd",
+    "model_size": "small",
+    "teacher_out_channels": 384,
+    "padding": false,
+    "pad_maps": true
+  },
+  "weights_file": "efficientad_weights.pt",
+  "preprocessing": {
+    "image_size": [
+      256,
+      256
+    ],
+    "interpolation": "area",
+    "scale": 0.00392156862745098,
+    "mean": null,
+    "std": null,
+    "color_space": "RGB",
+    "layout": "NCHW"
+  },
+  "preprocessing_note": "ImageNet mean/std normalisation is applied inside the network.",
+  "outputs": {
+    "anomaly_map": "1x1xHxW raw anomaly map",
+    "pred_score": "max of anomaly_map"
+  },
+  "created_at": "2026-11-21T21:39:34.184685+00:00"
+}

@@ -1,0 +1,64 @@
+{
+  "category": "capsules",
+  "model_version": "efficientad-s-capsules-202611212139",
+  "exported_at": "2026-11-21T21:43:13.297976+00:00",
+  "exporter": "torchscript",
+  "opset": 17,
+  "onnx_file_mb": 30.78,
+  "inputs": [
+    {
+      "name": "input",
+      "shape": [
+        1,
+        3,
+        256,
+        256
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "name": "anomaly_map",
+      "shape": [
+        1,
+        1,
+        256,
+        256
+      ]
+    },
+    {
+      "name": "pred_score",
+      "shape": [
+        1
+      ]
+    }
+  ],
+  "verification": {
+    "passed": true,
+    "n_samples": 16,
+    "shapes_ok": true,
+    "anomaly_map_max_abs_diff": 5.811452865600586e-07,
+    "anomaly_map_mean_abs_diff": 2.8221024517272042e-08,
+    "score_max_abs_diff": 2.980232238769531e-07,
+    "score_max_rel_diff": 2.4066751542077103e-06,
+    "decision_agreement": 1.0,
+    "tolerances": {
+      "map_atol": 0.001,
+      "score_rtol": 0.001
+    }
+  },
+  "cpu_latency_ms_in_process": {
+    "torch_mean": 1227.7797799984303,
+    "onnxruntime_mean": 1111.9097666582093
+  },
+  "onnxruntime_memory_probe": {
+    "rss_before_mb": 28.2265625,
+    "rss_after_mb": 290.89453125,
+    "peak_mb": 290.89453125,
+    "ort_latency_ms": {
+      "mean": 1036.687199997495,
+      "p50": 1021.1806000443175,
+      "p95": 1158.6212199763395
+    }
+  }
+}

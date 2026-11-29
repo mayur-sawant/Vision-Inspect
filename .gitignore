@@ -1,0 +1,40 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets / local config
+.env
+.env.*
+!.env.example
+frontend/.env.local
+
+# Datasets (VisA is CC BY 4.0 - never commit or redistribute the images)
+datasets/raw/
+datasets/processed/
+datasets/imagenette/
+
+# Model binaries & training by-products (published to Hugging Face Hub instead)
+artifacts/model/**/*.onnx
+artifacts/model/**/*.onnx.unverified
+artifacts/model/**/*.pt
+artifacts/model/**/*.ckpt
+artifacts/model/**/checkpoints/
+artifacts/model/**/logs/
+artifacts/model/**/train.log
+artifacts/evaluation/**/examples/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+/docs/

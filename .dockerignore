@@ -1,0 +1,16 @@
+.git
+.github
+.venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.env
+.env.*
+datasets
+artifacts
+frontend
+docs
+scripts
+backend/training
+backend/tests
+*.md

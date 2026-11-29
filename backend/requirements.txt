@@ -1,0 +1,13 @@
+# Production / serving dependencies (CPU inference via ONNX Runtime).
+# No torch, no anomalib: the Docker image stays small.
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30
+pydantic>=2.7,<3
+pydantic-settings>=2.4,<3
+python-multipart>=0.0.9
+numpy>=1.26
+opencv-python-headless>=4.9
+pillow>=10.3
+onnxruntime>=1.18
+reportlab>=4.2
+huggingface_hub>=0.24

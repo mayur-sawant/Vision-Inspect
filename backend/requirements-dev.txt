@@ -1,0 +1,5 @@
+# Test tooling. `onnx` is used to build a tiny test-only ONNX graph so the
+# real ONNX Runtime loading path is exercised without a trained model.
+pytest>=8.0
+httpx>=0.27
+onnx>=1.16

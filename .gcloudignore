@@ -1,0 +1,14 @@
+# Files excluded from `gcloud builds submit` uploads (build context = repo root).
+.git
+.github
+.venv/
+**/__pycache__/
+.pytest_cache/
+.env
+datasets/
+artifacts/
+frontend/
+docs/
+scripts/
+backend/training/
+backend/tests/

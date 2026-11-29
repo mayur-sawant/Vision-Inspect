@@ -1,0 +1,36 @@
+# Local development stack: FastAPI backend + nginx-served React build.
+#   docker compose up --build
+# Frontend: http://localhost:5173   API: http://localhost:8000/docs
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8080"
+    environment:
+      APP_ENV: development
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      # Local artifacts are mounted below; set MODEL_REPO_ID to download from the Hub instead.
+      MODEL_LOCAL_PATH: /app/artifacts
+      MODEL_REPO_ID: ${MODEL_REPO_ID:-}
+      MODEL_REVISION: ${MODEL_REVISION:-}
+      HF_TOKEN: ${HF_TOKEN:-}
+      MODEL_DEVICE: cpu
+      MAX_UPLOAD_SIZE_MB: ${MAX_UPLOAD_SIZE_MB:-10}
+      ALLOWED_ORIGINS: http://localhost:5173,http://127.0.0.1:5173
+      INSPECTION_CACHE_SIZE: ${INSPECTION_CACHE_SIZE:-50}
+    volumes:
+      - ./artifacts:/app/artifacts
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
