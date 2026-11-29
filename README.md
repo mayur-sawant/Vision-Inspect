@@ -10,9 +10,7 @@ estimate and a downloadable PDF report.
 > VisA capsules (4,610 steps, 10 epochs, NVIDIA MX250, 2 h 16 min), calibrated, exported to a verified
 > ONNX file and evaluated on the held-out test split: **image AUROC 0.690, pixel AUROC 0.924, AUPRO 0.603,
 > precision 0.957 / recall 0.220** at the calibrated threshold. See [Results](#results). Not yet done:
-> cloud deployment and Hugging Face publishing (they need the owner's accounts), and Docker was not
-> available on the development machine. The model binaries are not committed (`.gitignore`); retrain
-> with [docs/TRAINING_GUIDE.md](docs/TRAINING_GUIDE.md) or publish them to the Hub.
+> cloud deployment and Hugging Face publishing (they need the owner's accounts)
 
 ## Results
 
@@ -487,8 +485,7 @@ Step-by-step instructions, the environment variable reference and the **cost-awa
 3. Vercel: Root Directory `frontend`, `VITE_API_BASE_URL=https://<cloud-run-url>`.
 4. Add the Vercel origin to `ALLOWED_ORIGINS`, then verify `/health` reports `model_ready: true`.
 
-Nothing has been deployed from this repository yet. The deployment requires your own accounts and
-credentials.
+
 
 ## 26. Environment variables
 
