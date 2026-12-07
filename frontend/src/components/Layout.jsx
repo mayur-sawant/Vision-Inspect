@@ -52,6 +52,7 @@ export default function Layout() {
           <code className="tiny mono endpoint" title={API_BASE_URL}>{API_BASE_URL.replace(/^https?:\/\//, '')}</code>
           <div className="muted tiny" style={{ marginTop: 10 }}>
             Dataset: VisA (CC BY 4.0) · Amazon
+            Made by <a href="https://github.com/mayur-sawant/" target="_blank" rel="noopener noreferrer"><b>Mayur Sawant</b></a>
           </div>
         </div>
       </aside>
